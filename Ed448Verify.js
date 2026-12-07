@@ -5,7 +5,9 @@
     or modify to read in a signed file of your choice. Also checks each
     recomputed intermediate value against the files written by Ed448Create.js.
 
-    Usage: node Ed448Verify.js [rdfc|jcs]   (defaults to rdfc)
+    Usage: node Ed448Verify.js [rdfc|jcs] [example]
+      rdfc|jcs  canonicalization scheme (defaults to rdfc)
+      example   "basic" (default) or "employ" (reads from the employ/ subdir)
 */
 import { readFile } from 'fs/promises';
 import { localLoader } from './documentLoader.js';
@@ -21,7 +23,12 @@ if (!['rdfc', 'jcs'].includes(canonScheme)) {
   throw new Error(`Unknown canonicalization scheme: ${canonScheme}`);
 }
 const cryptosuite = `eddsa-${canonScheme}-2026`;
-const baseDir = `./output/${cryptosuite}/`;
+const subDirs = {basic: '', employ: 'employ/'};
+const exampleName = process.argv[3] ?? 'basic';
+if (!(exampleName in subDirs)) {
+  throw new Error(`Unknown example: ${exampleName}`);
+}
+const baseDir = `./output/${cryptosuite}/${subDirs[exampleName]}`;
 const suffix = canonScheme === 'rdfc' ? 'Ed448RDFC' : 'Ed448JCS';
 const PUB_PREFIX = '8324'; // varint of ed448-pub 0x1203
 

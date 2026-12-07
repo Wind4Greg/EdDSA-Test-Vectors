@@ -4,7 +4,10 @@
     i.e., Ed448 (RFC 8032, Pure EdDSA, empty context) signatures with SHA-512
     as the hash function.
 
-    Usage: node Ed448Create.js [rdfc|jcs]   (defaults to rdfc)
+    Usage: node Ed448Create.js [rdfc|jcs] [example]
+      rdfc|jcs  canonicalization scheme (defaults to rdfc)
+      example   input example: "basic" (default, input/unsigned.json) or
+                "employ" (input/employmentAuth.json, output in employ/ subdir)
 */
 
 import { mkdir, readFile, writeFile } from 'fs/promises';
@@ -22,10 +25,21 @@ if (!['rdfc', 'jcs'].includes(canonScheme)) {
 }
 const cryptosuite = `eddsa-${canonScheme}-2026`;
 
+// Input examples: input file and output subdirectory for each.
+const examples = {
+  basic: {inputFile: './input/unsigned.json', subDir: ''},
+  employ: {inputFile: './input/employmentAuth.json', subDir: 'employ/'}
+};
+const exampleName = process.argv[3] ?? 'basic';
+const example = examples[exampleName];
+if (!example) {
+  throw new Error(`Unknown example: ${exampleName}`);
+}
+
 // Use this object to set input file, key pair file, and output directory.
 const dirsAndFiles = {
-  outputDir: `./output/${cryptosuite}/`,
-  inputFile: './input/unsigned.json',
+  outputDir: `./output/${cryptosuite}/${example.subDir}`,
+  inputFile: example.inputFile,
   keyPairFile: './input/ed448KeyPair.json'
 };
 const suffix = canonScheme === 'rdfc' ? 'Ed448RDFC' : 'Ed448JCS';
