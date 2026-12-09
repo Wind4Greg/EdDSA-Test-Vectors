@@ -50,6 +50,13 @@ All example code uses `console.log` to produce output and write files to the `ou
 1. [ECDSAP256Create.js](ECDSAP256Create.js) and [ECDSAP256Verify.js.js](ECDSAP256Verify.js.js) for the type: "DataIntegrityProof", cryptosuite: "ecdsa-secp256r1-2019" case.
 2. [ECDSAP384Create.js](ECDSAP384Create.js) and [ECDSAP384Verify.js.js](ECDSAP384Verify.js.js) for the type: "DataIntegrityProof", cryptosuite: "ecdsa-secp384r1-2019" case.
 
+## ECDSA-2026 Suite Test Vector Creation and Validation
+
+The `ecdsa-2026` (RDFC) and `ecdsa-jcs-2026` (JCS) cryptosuites support only P-384 with SHA-384 and P-521 with SHA-512. The hash is used for the document and proof configuration hashes, for the ECDSA message digest, and, for `ecdsa-2026`, as the RDFC-1.0 hash algorithm. Signatures are deterministic (RFC 6979) and in the IEEE P1363 (r || s) format: 96 bytes for P-384 and 132 bytes for P-521.
+
+1. The key pairs are fixed in `input/p384KeyPair.json` (the same P-384 key as the `ecdsa-*-2019` vectors) and `input/p521KeyPair.json`. The P-521 Multikey headers are `0x8224` (`p521-pub` 0x1202) and `0x8826` (`p521-priv` 0x1308).
+2. [ECDSA2026Create.js](ECDSA2026Create.js) and [ECDSA2026Verify.js](ECDSA2026Verify.js) take the canonicalization scheme, curve, and input example as arguments: `node ECDSA2026Create.js [rdfc|jcs] [p384|p521] [basic|employ]`, e.g., `node ECDSA2026Create.js rdfc p521 employ`. Output goes to `output/<cryptosuite>-<curve>/`, e.g., `output/ecdsa-2026-p521/`, with the `employ` example in an `employ/` subdirectory. The verify script determines the curve and hash from the verification method's Multikey header, rejects any key other than P-384 or P-521, and checks each recomputed intermediate value against the files the create script wrote.
+
 ## Libraries Used
 
 See the `package.json` file for the most up to date list. Currently we use `@noble/ed25519` for signatures, 
