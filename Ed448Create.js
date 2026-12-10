@@ -1,6 +1,6 @@
 /*
     Steps to create a signed verifiable credential in the *DataIntegrityProof*
-    representation with cryptosuite "eddsa-rdfc-2026" or "eddsa-jcs-2026",
+    representation with cryptosuite "eddsa-2026" or "eddsa-jcs-2026",
     i.e., Ed448 (RFC 8032, Pure EdDSA, empty context) signatures with SHA-512
     as the hash function.
 
@@ -23,7 +23,7 @@ const canonScheme = process.argv[2] ?? 'rdfc';
 if (!['rdfc', 'jcs'].includes(canonScheme)) {
   throw new Error(`Unknown canonicalization scheme: ${canonScheme}`);
 }
-const cryptosuite = `eddsa-${canonScheme}-2026`;
+const cryptosuite = canonScheme === 'rdfc' ? 'eddsa-2026' : 'eddsa-jcs-2026';
 
 // Input examples: input file and output subdirectory for each.
 const examples = {

@@ -34,10 +34,10 @@ As of 2023-02-28 we downloaded a mock citizenship credential from the [CHAPI Pla
 
 ## EdDSA-2026 (Ed448) Suite Test Vector Creation and Validation
 
-The `eddsa-rdfc-2026` and `eddsa-jcs-2026` cryptosuites use Ed448 (RFC 8032, Pure EdDSA with an empty context) with SHA-512 as the hash function. Raw keys are 57 bytes, signatures are 114 bytes, and the combined hash that gets signed is 128 bytes.
+The `eddsa-2026` and `eddsa-jcs-2026` cryptosuites use Ed448 (RFC 8032, Pure EdDSA with an empty context) with SHA-512 as the hash function. Raw keys are 57 bytes, signatures are 114 bytes, and the combined hash that gets signed is 128 bytes.
 
 1. [Ed448KeyGen.js](Ed448KeyGen.js) generates Ed448 Multikey pairs (`ed448-pub` 0x1203, `ed448-priv` 0x1311) into `output/ed448-keypairs/`. The key pair used for the test vectors is fixed in `input/ed448KeyPair.json`.
-2. [Ed448Create.js](Ed448Create.js) and [Ed448Verify.js](Ed448Verify.js) take the canonicalization scheme as an argument: `node Ed448Create.js rdfc` or `node Ed448Create.js jcs`. Output goes to `output/eddsa-rdfc-2026/` or `output/eddsa-jcs-2026/`. The verify script also checks each recomputed intermediate value against the files the create script wrote. An optional second argument selects the input example: `basic` (default, `input/unsigned.json`) or `employ` (`input/employmentAuth.json`, output to an `employ/` subdirectory), e.g., `node Ed448Create.js rdfc employ`.
+2. [Ed448Create.js](Ed448Create.js) and [Ed448Verify.js](Ed448Verify.js) take the canonicalization scheme as an argument: `node Ed448Create.js rdfc` or `node Ed448Create.js jcs`. Output goes to `output/eddsa-2026/` or `output/eddsa-jcs-2026/`. The verify script also checks each recomputed intermediate value against the files the create script wrote. An optional second argument selects the input example: `basic` (default, `input/unsigned.json`) or `employ` (`input/employmentAuth.json`, output to an `employ/` subdirectory), e.g., `node Ed448Create.js rdfc employ`.
 
 ## ECDSA-2019 Suite Test Vector Creation and Validation
 
